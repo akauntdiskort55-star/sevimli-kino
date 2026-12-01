@@ -1,0 +1,2 @@
+# bilalalalala
+mening birichi proyektim
