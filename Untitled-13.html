@@ -1,0 +1,439 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sog‘lom turmush tarzi</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #eaf7ed;
+    color: #234b31;
+}
+
+header {
+    background: linear-gradient(135deg, #14532d, #22a05a);
+    color: white;
+    text-align: center;
+    padding: 45px 20px;
+}
+
+header h1 {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+header p {
+    font-size: 17px;
+}
+
+nav {
+    background: #124526;
+    padding: 15px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #a7f3b5;
+}
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: 35px auto;
+}
+
+h2 {
+    color: #14532d;
+    margin-bottom: 20px;
+    font-size: 28px;
+}
+
+section {
+    margin-bottom: 45px;
+}
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    flex: 1 1 250px;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px #00000012;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px #00000020;
+}
+
+.card h3 {
+    color: #16803c;
+    margin-bottom: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #dceee0;
+}
+
+th {
+    background: #198044;
+    color: white;
+}
+
+tr:hover {
+    background: #e2f5e6;
+}
+
+ul {
+    list-style: none;
+}
+
+ul li {
+    background: white;
+    padding: 16px;
+    margin-bottom: 12px;
+    border-left: 5px solid #22a05a;
+    border-radius: 8px;
+    box-shadow: 0 3px 8px #0000000c;
+}
+
+ul li::before {
+    content: "✔ ";
+    color: #16803c;
+    font-weight: bold;
+}
+
+form {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px #00000012;
+}
+
+label {
+    display: block;
+    margin: 15px 0 8px;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #b8d9c0;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+input[type="checkbox"] {
+    width: auto;
+    margin-right: 8px;
+}
+
+.checkbox {
+    margin: 12px 0;
+}
+
+button {
+    background: #198044;
+    color: white;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 20px;
+}
+
+button:hover {
+    background: #105c2d;
+}
+
+.result {
+    background: #d2f3d9;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+    display: none;
+}
+
+footer {
+    background: #124526;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+}
+
+/* Telefon uchun */
+@media (max-width: 650px) {
+    header h1 {
+        font-size: 27px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 8px;
+        font-size: 13px;
+    }
+
+    .container {
+        width: 94%;
+    }
+
+    .cards {
+        flex-direction: column;
+    }
+
+    table {
+        font-size: 13px;
+    }
+
+    th, td {
+        padding: 10px 7px;
+    }
+
+    form {
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌿 Sog‘lom turmush tarzi</h1>
+    <p>Sog‘lom hayot — baxtli kelajak garovi!</p>
+</header>
+
+<nav>
+    <a href="#home">Bosh sahifa</a>
+    <a href="#schedule">Kun tartibi</a>
+    <a href="#advice">Maslahatlar</a>
+    <a href="#results">Natijalarim</a>
+</nav>
+
+<div class="container">
+
+<section id="home">
+    <h2>🌱 Sog‘lom hayot haqida</h2>
+    <p>
+        Sog‘lom turmush tarzi — bu insonning jismoniy va ruhiy
+        salomatligini saqlashga yordam beradigan kundalik odatlar
+        yig‘indisidir. To‘g‘ri ovqatlanish, sport bilan shug‘ullanish,
+        yetarli uxlash va shaxsiy gigiyenaga rioya qilish sog‘lom
+        hayotning asosiy qismidir.
+    </p>
+    <br>
+
+    <div class="cards">
+        <div class="card">
+            <h3>🏃 Sport</h3>
+            <p>Har kuni jismoniy mashqlar bajarish tanani kuchli va sog‘lom qiladi.</p>
+        </div>
+
+        <div class="card">
+            <h3>🥗 Ovqatlanish</h3>
+            <p>Meva, sabzavot va foydali mahsulotlarni iste’mol qilish kerak.</p>
+        </div>
+
+        <div class="card">
+            <h3>😴 Uyqu</h3>
+            <p>Yetarli uyqu organizmning tiklanishiga yordam beradi.</p>
+        </div>
+    </div>
+</section>
+
+<section id="schedule">
+    <h2>📅 Mening kun tartibim</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Vaqt</th>
+                <th>Mashg‘ulot</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr><td>06:30</td><td>Uyg‘onish va yuz-qo‘lni yuvish</td></tr>
+            <tr><td>07:00</td><td>Ertalabki badantarbiya</td></tr>
+            <tr><td>07:30</td><td>Nonushta qilish</td></tr>
+            <tr><td>08:00</td><td>Maktabga borish</td></tr>
+            <tr><td>14:00</td><td>Tushlik qilish</td></tr>
+            <tr><td>16:00</td><td>Uy vazifalarini bajarish</td></tr>
+            <tr><td>17:30</td><td>Sport bilan shug‘ullanish</td></tr>
+            <tr><td>19:00</td><td>Kechki ovqat</td></tr>
+            <tr><td>21:00</td><td>Kitob o‘qish va dam olish</td></tr>
+            <tr><td>22:00</td><td>Uyquga yotish</td></tr>
+        </tbody>
+    </table>
+</section>
+
+<section id="advice">
+    <h2>💚 Sog‘lom hayot uchun 8 ta maslahat</h2>
+
+    <ul>
+        <li>Har kuni ertalab badantarbiya qiling.</li>
+        <li>Kun davomida yetarli miqdorda suv iching.</li>
+        <li>Meva va sabzavotlarni ko‘proq iste’mol qiling.</li>
+        <li>Fast food va zararli mahsulotlarni cheklang.</li>
+        <li>Har kuni piyoda yuring yoki sport bilan shug‘ullaning.</li>
+        <li>Kuniga 8–10 soat uxlashga harakat qiling.</li>
+        <li>Shaxsiy gigiyena qoidalariga rioya qiling.</li>
+        <li>Telefon va kompyuterdan foydalanishda tanaffus qiling.</li>
+    </ul>
+</section>
+
+<section>
+    <h2>📊 Sog‘lom hayot ko‘rsatkichlari</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>🚶 10 000</h3>
+            <p>Kunlik qadamlar uchun namunaviy maqsad.</p>
+        </div>
+
+        <div class="card">
+            <h3>🏃 30 daqiqa</h3>
+            <p>Kunlik jismoniy faollik uchun yaxshi boshlanish.</p>
+        </div>
+
+        <div class="card">
+            <h3>💧 Suv</h3>
+            <p>Organizm ehtiyojiga mos ravishda suv iching.</p>
+        </div>
+    </div>
+</section>
+
+<section id="results">
+    <h2>📝 Natijalarim</h2>
+
+    <form id="resultForm">
+
+        <label for="date">Bugungi sana:</label>
+        <input type="date" id="date" required>
+
+        <label for="steps">Qadamlar soni:</label>
+        <input type="number" id="steps" min="0" placeholder="Masalan: 8500" required>
+
+        <label>Mashg‘ulot turi:</label>
+
+        <div class="checkbox">
+            <input type="checkbox" name="sport" value="Yugurish"> Yugurish
+        </div>
+
+        <div class="checkbox">
+            <input type="checkbox" name="sport" value="Yurish"> Piyoda yurish
+        </div>
+
+        <div class="checkbox">
+            <input type="checkbox" name="sport" value="Velosiped"> Velosiped
+        </div>
+
+        <div class="checkbox">
+            <input type="checkbox" name="sport" value="Fitness"> Fitness
+        </div>
+
+        <div class="checkbox">
+            <input type="checkbox" name="sport" value="Boshqa"> Boshqa
+
+        </div>
+
+        <label for="comment">Izoh:</label>
+        <textarea id="comment" rows="5" placeholder="Bugungi natijalaringiz haqida yozing..."></textarea>
+
+        <button type="submit">Natijani saqlash</button>
+
+    </form>
+
+    <div class="result" id="resultBox">
+        <h3>✅ Natijangiz!</h3>
+        <p id="resultText"></p>
+    </div>
+</section>
+
+</div>
+
+<footer>
+    <p>🌿 Sog‘lom turmush tarzi | Sog‘lom hayot — bizning tanlovimiz!</p>
+    <p>© 2026 Barcha huquqlar himoyalangan</p>
+</footer>
+
+<script>
+const form = document.getElementById("resultForm");
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const date = document.getElementById("date").value;
+    const steps = document.getElementById("steps").value;
+    const comment = document.getElementById("comment").value;
+
+    const sports = document.querySelectorAll(
+        'input[name="sport"]:checked'
+    );
+
+    if (sports.length === 0) {
+        alert("Iltimos, mashg‘ulot turini tanlang!");
+        return;
+    }
+
+    const sportNames = Array.from(sports)
+        .map(item => item.value)
+        .join(", ");
+
+    document.getElementById("resultText").innerHTML =
+        "<b>Sana:</b> " + date +
+        "<br><b>Qadamlar:</b> " + steps +
+        "<br><b>Mashg‘ulot:</b> " + sportNames +
+        "<br><b>Izoh:</b> " + (comment || "Izoh yo‘q");
+
+    document.getElementById("resultBox").style.display = "block";
+
+    document.getElementById("resultBox").scrollIntoView({
+        behavior: "smooth"
+    });
+});
+</script>
+
+</body>
+</html>
+
+
+
