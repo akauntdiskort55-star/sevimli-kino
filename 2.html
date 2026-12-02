@@ -1,0 +1,641 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MY SCHOOL - Mening maktabim</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+nav {
+    background: #102f55;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.menu button {
+    border: none;
+    background: transparent;
+    color: white;
+    padding: 10px 12px;
+    cursor: pointer;
+    font-size: 14px;
+    border-radius: 6px;
+}
+
+.menu button:hover,
+.menu button.selected {
+    background: #2563eb;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.hero {
+    min-height: 440px;
+    background: linear-gradient(120deg, #102f55, #2563eb);
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 70px 9%;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 19px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    background: #fff;
+    color: #123c69;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: none;
+    margin: 5px;
+}
+
+.btn:hover {
+    background: #60d5ff;
+}
+
+.container {
+    padding: 50px 7%;
+}
+
+.title {
+    text-align: center;
+    color: #123c69;
+    font-size: 32px;
+    margin-bottom: 35px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #64748b;
+    margin-top: -20px;
+    margin-bottom: 30px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #00000010;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px #00000018;
+}
+
+.card h3 {
+    color: #2563eb;
+    margin-bottom: 13px;
+}
+
+.card p {
+    line-height: 1.6;
+    color: #64748b;
+}
+
+.icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.news-date {
+    color: #2563eb;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.news-card {
+    border-left: 5px solid #2563eb;
+}
+
+.event {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    background: white;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+}
+
+.event-date {
+    background: #2563eb;
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    min-width: 75px;
+}
+
+.event-date strong {
+    font-size: 25px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    min-width: 650px;
+}
+
+th, td {
+    border: 1px solid #cbd5e1;
+    padding: 15px;
+    text-align: center;
+}
+
+thead {
+    background: #123c69;
+    color: white;
+}
+
+tbody tr:nth-child(even) {
+    background: #dbeafe;
+}
+
+.table-box {
+    overflow-x: auto;
+}
+
+.teachers-list {
+    list-style: none;
+    line-height: 2.5;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: .3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.03);
+}
+
+form {
+    max-width: 500px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #00000010;
+}
+
+form label {
+    display: block;
+    margin: 15px 0 8px;
+    font-weight: bold;
+}
+
+form input, form select, form textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+form button {
+    width: 100%;
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 14px;
+    margin-top: 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+form button:hover {
+    background: #123c69;
+}
+
+footer {
+    background: #102f55;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    line-height: 2;
+}
+
+@media(max-width: 750px) {
+    nav {
+        justify-content: center;
+    }
+
+    .menu {
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .event {
+        align-items: flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">🎓 MY SCHOOL</div>
+
+    <div class="menu">
+        <button class="selected" onclick="showPage('home',this)">Bosh sahifa</button>
+        <button onclick="showPage('news',this)">Yangiliklar</button>
+        <button onclick="showPage('events',this)">Tadbirlar</button>
+        <button onclick="showPage('schedule',this)">Dars jadvali</button>
+        <button onclick="showPage('teachers',this)">O'qituvchilar</button>
+        <button onclick="showPage('achievements',this)">Yutuqlar</button>
+        <button onclick="showPage('gallery',this)">Galereya</button>
+        <button onclick="showPage('question',this)">Savollar</button>
+    </div>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="page active">
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Mening maktabimga xush kelibsiz!</h1>
+        <p>
+            Bu yerda maktabimizdagi yangiliklar, tadbirlar,
+            o'quvchilar yutuqlari va barcha muhim ma'lumotlarni
+            topishingiz mumkin.
+        </p>
+
+        <button class="btn" onclick="showPage('news')">Yangiliklarni ko'rish →</button>
+        <button class="btn" onclick="showPage('schedule')">Dars jadvali →</button>
+    </div>
+</section>
+
+<section class="container">
+    <h2 class="title">Maktabimiz haqida</h2>
+
+    <div class="cards">
+        <div class="card">
+            <div class="icon">📚</div>
+            <h3>Sifatli ta'lim</h3>
+            <p>O'quvchilar uchun zamonaviy va sifatli ta'lim.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">👨‍🏫</div>
+            <h3>Tajribali ustozlar</h3>
+            <p>Bilimli va tajribali o'qituvchilar jamoasi.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🏆</div>
+            <h3>Katta yutuqlar</h3>
+            <p>O'quvchilarimizning fan va sportdagi muvaffaqiyatlari.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">💻</div>
+            <h3>Texnologiyalar</h3>
+            <p>Zamonaviy kompyuterlar va yangi imkoniyatlar.</p>
+        </div>
+    </div>
+</section>
+
+<section class="container">
+    <h2 class="title">So'nggi yangiliklar</h2>
+
+    <div class="cards">
+        <div class="card news-card">
+            <div class="news-date">1-dekabr, 2026</div>
+            <h3>📢 Maktab yangiliklari</h3>
+            <p>Maktabimizdagi yangi voqealar va e'lonlar bilan tanishing.</p>
+            <button class="btn" onclick="showPage('news')">Batafsil</button>
+        </div>
+
+        <div class="card news-card">
+            <div class="news-date">5-dekabr, 2026</div>
+            <h3>⚽ Sport musobaqasi</h3>
+            <p>Maktabimizda sport musobaqalari tashkil etiladi.</p>
+            <button class="btn" onclick="showPage('events')">Batafsil</button>
+        </div>
+    </div>
+</section>
+
+</div>
+
+<!-- NEWS -->
+<div id="news" class="page">
+<section class="container">
+    <h2 class="title">📰 Maktab yangiliklari</h2>
+    <p class="subtitle">Maktabimizda sodir bo'layotgan voqealar</p>
+
+    <div class="cards">
+        <div class="card">
+            <div class="icon">📢</div>
+            <div class="news-date">1-dekabr</div>
+            <h3>Yangi o'quv haftasi</h3>
+            <p>Yangi haftada o'quvchilar uchun darslar va foydali mashg'ulotlar davom etadi.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🏫</div>
+            <div class="news-date">3-dekabr</div>
+            <h3>Maktab hayoti</h3>
+            <p>O'quvchilar maktab hayotida faol qatnashmoqdalar.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">💻</div>
+            <div class="news-date">5-dekabr</div>
+            <h3>Informatika darsi</h3>
+            <p>O'quvchilar kompyuter va dasturlash bo'yicha bilimlarini oshirmoqdalar.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🏆</div>
+            <div class="news-date">10-dekabr</div>
+            <h3>Yangi muvaffaqiyatlar</h3>
+            <p>O'quvchilarimizning yangi natijalari va yutuqlari.</p>
+        </div>
+    </div>
+</section>
+</div>
+
+<!-- EVENTS -->
+<div id="events" class="page">
+<section class="container">
+    <h2 class="title">📅 Maktab tadbirlari</h2>
+
+    <div class="event">
+        <div class="event-date"><strong>05</strong><br>Dekabr</div>
+        <div>
+            <h3>⚽ Sport musobaqasi</h3>
+            <p>Maktab o'quvchilari o'rtasida sport bellashuvi.</p>
+        </div>
+    </div>
+
+    <div class="event">
+        <div class="event-date"><strong>10</strong><br>Dekabr</div>
+        <div>
+            <h3>📚 Kitobxonlik kuni</h3>
+            <p>Kitob o'qish va bilim olishga bag'ishlangan tadbir.</p>
+        </div>
+    </div>
+
+    <div class="event">
+        <div class="event-date"><strong>15</strong><br>Dekabr</div>
+        <div>
+            <h3>💻 Texnologiyalar kuni</h3>
+            <p>O'quvchilarning texnologik loyihalari namoyishi.</p>
+        </div>
+    </div>
+</section>
+</div>
+
+<!-- SCHEDULE -->
+<div id="schedule" class="page">
+<section class="container">
+    <h2 class="title">📚 Haftalik dars jadvali</h2>
+
+    <div class="table-box">
+    <table>
+        <thead>
+            <tr><th colspan="6">HAFTALIK DARS JADVALI</th></tr>
+            <tr>
+                <th>Vaqt</th>
+                <th>Dushanba</th>
+                <th>Seshanba</th>
+                <th>Chorshanba</th>
+                <th>Payshanba</th>
+                <th>Juma</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>1-dars</td><td>Matematika</td><td>Ingliz tili</td><td>Tarix</td><td>Fizika</td><td>Informatika</td></tr>
+            <tr><td>2-dars</td><td>Ona tili</td><td>Matematika</td><td>Ingliz tili</td><td>Kimyo</td><td>Tarix</td></tr>
+            <tr><td>3-dars</td><td>Fizika</td><td>Biologiya</td><td>Matematika</td><td>Ona tili</td><td>Ingliz tili</td></tr>
+            <tr><td>4-dars</td><td>Informatika</td><td>Tarix</td><td>Jismoniy tarbiya</td><td>Geografiya</td><td>Matematika</td></tr>
+            <tr><td>5-dars</td><td>Biologiya</td><td>Fizika</td><td>Ona tili</td><td>Ingliz tili</td><td>Jismoniy tarbiya</td></tr>
+        </tbody>
+    </table>
+    </div>
+</section>
+</div>
+
+<!-- TEACHERS -->
+<div id="teachers" class="page">
+<section class="container">
+    <h2 class="title">👨‍🏫 Bizning o'qituvchilar</h2>
+
+    <div class="cards">
+        <div class="card"><div class="icon">👨‍🏫</div><h3>Aliyev Anvar</h3><p>Matematika o'qituvchisi</p></div>
+        <div class="card"><div class="icon">👩‍🏫</div><h3>Karimova Madina</h3><p>Ingliz tili o'qituvchisi</p></div>
+        <div class="card"><div class="icon">👨‍🏫</div><h3>Ahmedov Jasur</h3><p>Informatika o'qituvchisi</p></div>
+        <div class="card"><div class="icon">👩‍🏫</div><h3>Valiyeva Dilnoza</h3><p>Ona tili o'qituvchisi</p></div>
+        <div class="card"><div class="icon">👨‍🏫</div><h3>Karimov Sardor</h3><p>Fizika o'qituvchisi</p></div>
+        <div class="card"><div class="icon">👩‍🏫</div><h3>Ahmedova Malika</h3><p>Biologiya o'qituvchisi</p></div>
+    </div>
+</section>
+</div>
+
+<!-- ACHIEVEMENTS -->
+<div id="achievements" class="page">
+<section class="container">
+    <h2 class="title">🏆 O'quvchilar yutuqlari</h2>
+
+    <div class="cards">
+        <div class="card">
+            <div class="icon">🥇</div>
+            <h3>Matematika olimpiadasi</h3>
+            <p>Fan olimpiadalarida yuqori natijalar.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">⚽</div>
+            <h3>Sport musobaqalari</h3>
+            <p>Maktab jamoasining sportdagi muvaffaqiyatlari.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">💻</div>
+            <h3>IT loyihalar</h3>
+            <p>O'quvchilarning dasturlash va texnologiya loyihalari.</p>
+        </div>
+    </div>
+</section>
+</div>
+
+<!-- GALLERY -->
+<div id="gallery" class="page">
+<section class="container">
+    <h2 class="title">🖼️ Maktab galereyasi</h2>
+
+    <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600" alt="Maktab">
+        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600" alt="Sinf xonasi">
+        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600" alt="O'quvchilar">
+        <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=600" alt="Ta'lim">
+        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=600" alt="Bitiruv">
+        <img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?w=600" alt="Sport">
+    </div>
+</section>
+</div>
+
+<!-- QUESTIONS -->
+<div id="question" class="page">
+<section class="container">
+    <h2 class="title">✉️ Maktabga savol yuborish</h2>
+
+    <form onsubmit="sendQuestion(event)">
+        <label>Ismingiz:</label>
+        <input type="text" placeholder="Ismingizni kiriting" required>
+
+        <label>Email:</label>
+        <input type="email" placeholder="example@gmail.com" required>
+
+        <label>Sinfingiz:</label>
+        <select required>
+            <option value="">Sinfni tanlang</option>
+            <option>5-sinf</option>
+            <option>6-sinf</option>
+            <option>7-sinf</option>
+            <option>8-sinf</option>
+            <option>9-sinf</option>
+            <option>10-sinf</option>
+            <option>11-sinf</option>
+        </select>
+
+        <label>Savolingiz:</label>
+        <textarea rows="6" placeholder="Savolingizni yozing..." required></textarea>
+
+        <button type="submit">Savolni yuborish →</button>
+    </form>
+</section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <h3>🎓 MY SCHOOL</h3>
+    <p>Bilim — kelajak kaliti!</p>
+    <p>© 2026 MY SCHOOL. Barcha huquqlar himoyalangan.</p>
+</footer>
+
+<script>
+function showPage(id, button) {
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+
+    document.getElementById(id).classList.add('active');
+
+    document.querySelectorAll('.menu button').forEach(btn => {
+        btn.classList.remove('selected');
+    });
+
+    if (button) {
+        button.classList.add('selected');
+    } else {
+        document.querySelectorAll('.menu button').forEach(btn => {
+            if (btn.getAttribute('onclick').includes("'" + id + "'")) {
+                btn.classList.add('selected');
+            }
+        });
+    }
+
+    window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function sendQuestion(event) {
+    event.preventDefault();
+    alert("Savolingiz qabul qilindi! Rahmat.");
+    event.target.reset();
+}
+</script>
+
+</body>
+</html>
+
+
+

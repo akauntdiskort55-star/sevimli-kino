@@ -1,0 +1,467 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sevimli kino va multfilmlar</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #101014;
+    color: #f5f5f5;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* HEADER */
+header {
+    background: #19191f;
+    padding: 25px;
+    text-align: center;
+    border-bottom: 2px solid #ffc107;
+}
+
+header h1 {
+    color: #ffc107;
+    font-size: 32px;
+}
+
+header p {
+    color: #aaa;
+    margin-top: 8px;
+}
+
+/* MENU */
+nav {
+    background: #22222a;
+    padding: 15px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 18px;
+    font-weight: bold;
+    padding-bottom: 5px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #ffc107;
+    border-bottom: 2px solid #ffc107;
+}
+
+/* SECTIONS */
+section {
+    max-width: 1100px;
+    margin: auto;
+    padding: 45px 20px;
+}
+
+h2 {
+    color: #ffc107;
+    font-size: 28px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+/* INTRO */
+.hero {
+    text-align: center;
+    padding: 65px 20px;
+    background: linear-gradient(135deg, #27202f, #111118);
+}
+
+.hero h2 {
+    font-size: 38px;
+}
+
+.hero p {
+    max-width: 700px;
+    margin: auto;
+    color: #ccc;
+    font-size: 17px;
+}
+
+/* MOVIE TABLE */
+.table-box {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #1d1d25;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th {
+    background: #ffc107;
+    color: #111;
+    padding: 16px;
+}
+
+td {
+    padding: 14px;
+    text-align: center;
+    border-bottom: 1px solid #393943;
+}
+
+tr:hover {
+    background: #30303b;
+}
+
+.yuqori {
+    color: #4cff91;
+    font-weight: bold;
+}
+
+/* MOVIE CARDS */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.movie-card {
+    background: #202029;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid #353541;
+    transition: 0.3s;
+}
+
+.movie-card:hover {
+    transform: translateY(-7px);
+    border-color: #ffc107;
+}
+
+.movie-card h3 {
+    color: #ffc107;
+    margin-bottom: 10px;
+}
+
+/* REVIEWS */
+article {
+    background: #202029;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-left: 4px solid #ffc107;
+    border-radius: 8px;
+}
+
+article h3 {
+    color: #ffc107;
+    margin-bottom: 10px;
+}
+
+.author {
+    color: #4cff91;
+    margin-top: 12px;
+}
+
+/* FORM */
+form {
+    background: #202029;
+    padding: 30px;
+    border-radius: 12px;
+    max-width: 650px;
+    margin: auto;
+}
+
+label {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 8px;
+}
+
+select, textarea {
+    width: 100%;
+    padding: 13px;
+    background: #30303b;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.radio-group {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.radio-group label {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    margin: 5px 0;
+}
+
+button {
+    margin-top: 22px;
+    width: 100%;
+    padding: 14px;
+    background: #ffc107;
+    color: #111;
+    border: none;
+    border-radius: 7px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ffdb4d;
+    transform: scale(1.02);
+}
+
+/* FOOTER */
+footer {
+    background: #19191f;
+    text-align: center;
+    padding: 25px;
+    color: #aaa;
+    margin-top: 30px;
+}
+
+@media(max-width: 600px) {
+    nav a {
+        display: inline-block;
+        margin: 7px;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    .hero h2 {
+        font-size: 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎬 Sevimli kino va multfilmlar</h1>
+    <p>Eng yaxshi filmlar, qiziqarli hikoyalar va ajoyib taassurotlar!</p>
+</header>
+
+<nav>
+    <a href="#home">Bosh sahifa</a>
+    <a href="#movies">Filmlar</a>
+    <a href="#cartoons">Multfilmlar</a>
+    <a href="#reviews">Sharhlar</a>
+    <a href="#rating">Baho berish</a>
+</nav>
+
+<div class="hero" id="home">
+    <h2>Kino olamiga xush kelibsiz!</h2>
+    <p>
+        Bu saytda siz mashhur filmlar va multfilmlar haqida
+        ma'lumot olishingiz, ularning reytinglarini ko'rishingiz
+        va o'z fikringizni bildirishingiz mumkin.
+        Kino — bu tasavvur, sarguzasht va hissiyotlar olami!
+    </p>
+</div>
+
+<section id="movies">
+    <h2>🍿 Mashhur filmlar jadvali</h2>
+
+    <div class="table-box">
+    <table>
+        <thead>
+            <tr>
+                <th>№</th>
+                <th>Film nomi</th>
+                <th>Janr</th>
+                <th>Yil</th>
+                <th>Reyting</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>Avatar</td>
+                <td>Fantastika</td>
+                <td>2009</td>
+                <td class="yuqori">7.9/10</td>
+            </tr>
+
+            <tr>
+                <td>2</td>
+                <td>Interstellar</td>
+                <td>Fantastika</td>
+                <td>2014</td>
+                <td class="yuqori">8.7/10</td>
+            </tr>
+
+            <tr>
+                <td>3</td>
+                <td>Inception</td>
+                <td>Triller</td>
+                <td>2010</td>
+                <td class="yuqori">8.8/10</td>
+            </tr>
+
+            <tr>
+                <td>4</td>
+                <td>Titanic</td>
+                <td>Romantika</td>
+                <td>1997</td>
+                <td>7.9/10</td>
+            </tr>
+
+            <tr>
+                <td>5</td>
+                <td>Spider-Man</td>
+                <td>Fantastika</td>
+                <td>2002</td>
+                <td>7.4/10</td>
+            </tr>
+
+            <tr>
+                <td>6</td>
+                <td>The Dark Knight</td>
+                <td>Jangari</td>
+                <td>2008</td>
+                <td class="yuqori">9.0/10</td>
+            </tr>
+        </tbody>
+    </table>
+    </div>
+</section>
+
+<section id="cartoons">
+    <h2>🐼 Sevimli multfilmlar</h2>
+
+    <div class="cards">
+
+        <div class="movie-card">
+            <h3>🦁 The Lion King</h3>
+            <p>Yil: 1994</p>
+            <p>Janr: Sarguzasht</p>
+            <p>Arslon Simba haqida ajoyib hikoya.</p>
+        </div>
+
+        <div class="movie-card">
+            <h3>❄️ Frozen</h3>
+            <p>Yil: 2013</p>
+            <p>Janr: Fantastika</p>
+            <p>Ikki opa-singilning sehrli sarguzashtlari.</p>
+        </div>
+
+        <div class="movie-card">
+            <h3>🐼 Kung Fu Panda</h3>
+            <p>Yil: 2008</p>
+            <p>Janr: Komediya</p>
+            <p>Po ismli pandaning jang san'atini o'rganishi.</p>
+        </div>
+
+        <div class="movie-card">
+            <h3>🚗 Cars</h3>
+            <p>Yil: 2006</p>
+            <p>Janr: Komediya</p>
+            <p>Chaqmoq Makvin va uning poyga sarguzashtlari.</p>
+        </div>
+
+    </div>
+</section>
+
+<section id="reviews">
+    <h2>⭐ Tomoshabinlar sharhlari</h2>
+
+    <article>
+        <h3>Interstellar filmi haqida</h3>
+        <p>
+            Bu film menga juda yoqdi. Unda kosmos, vaqt,
+            kelajak va insoniyat hayoti haqida qiziqarli
+            voqealar ko'rsatilgan. Film juda ta'sirli va
+            o'ylantiradigan asar.
+        </p>
+        <p class="author">Muallif: Ali</p>
+    </article>
+
+    <article>
+        <h3>Kung Fu Panda multfilmi haqida</h3>
+        <p>
+            Bu multfilm juda qiziqarli va kulgili.
+            Po o'z orzulariga erishish uchun ko'p mehnat qiladi.
+            Multfilm bizga hech qachon taslim bo'lmaslikni
+            va o'zimizga ishonishni o'rgatadi.
+        </p>
+        <p class="author">Muallif: Aziz</p>
+    </article>
+
+</section>
+
+<section id="rating">
+    <h2>📝 Filmga baho bering</h2>
+
+    <form onsubmit="alert('Rahmat! Sizning bahoyingiz qabul qilindi.'); return false;">
+
+        <label for="film">Film yoki multfilm nomini tanlang:</label>
+
+        <select id="film" required>
+            <option value="">Filmni tanlang</option>
+            <option>Avatar</option>
+            <option>Interstellar</option>
+            <option>Inception</option>
+            <option>Titanic</option>
+            <option>Spider-Man</option>
+            <option>The Dark Knight</option>
+            <option>The Lion King</option>
+            <option>Frozen</option>
+            <option>Kung Fu Panda</option>
+            <option>Cars</option>
+        </select>
+
+        <label>Necha baho berasiz?</label>
+
+        <div class="radio-group">
+            <label><input type="radio" name="baho" value="1" required> 1 ⭐</label>
+            <label><input type="radio" name="baho" value="2"> 2 ⭐</label>
+            <label><input type="radio" name="baho" value="3"> 3 ⭐</label>
+            <label><input type="radio" name="baho" value="4"> 4 ⭐</label>
+            <label><input type="radio" name="baho" value="5"> 5 ⭐</label>
+        </div>
+
+        <label for="sharh">O'z sharhingizni yozing:</label>
+
+        <textarea id="sharh" rows="5"
+        placeholder="Film haqida fikringizni yozing..." required></textarea>
+
+        <button type="submit">⭐ Bahoni yuborish</button>
+
+    </form>
+</section>
+
+<footer>
+    <p>© 2026 Sevimli kino va multfilmlar</p>
+    <p>Barcha kino ixlosmandlari uchun yaratildi ❤️</p>
+</footer>
+
+</body>
+</html>
+   

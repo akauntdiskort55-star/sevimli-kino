@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O'quv markazi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- MENU -->
+    <nav>
+        <h2>EDU CENTER</h2>
+        <div class="menu">
+            <a href="#courses">Kurslar</a>
+            <a href="#teachers">O'qituvchilar</a>
+            <a href="#register">Ro'yxatdan o'tish</a>
+        </div>
+    </nav>
+
+    <!-- HEADER -->
+    <header>
+        <h1>Bizning o'quv markazimiz</h1>
+        <p>Kelajagingiz uchun bugundan bilim oling!</p>
+    </header>
+
+    <!-- COURSES -->
+    <section id="courses">
+        <h2>Kurslarimiz</h2>
+
+        <table>
+            <tr>
+                <th>Kurs nomi</th>
+                <th>Davomiyligi</th>
+                <th>Narxi</th>
+                <th>Boshlanish sanasi</th>
+            </tr>
+            <tr>
+                <td>Web dasturlash</td>
+                <td>6 oy</td>
+                <td>500 000 so'm</td>
+                <td>10-dekabr</td>
+            </tr>
+            <tr>
+                <td>Kompyuter savodxonligi</td>
+                <td>2 oy</td>
+                <td>300 000 so'm</td>
+                <td>15-dekabr</td>
+            </tr>
+            <tr>
+                <td>Ingliz tili</td>
+                <td>4 oy</td>
+                <td>400 000 so'm</td>
+                <td>20-dekabr</td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- TEACHERS -->
+    <section id="teachers">
+        <h2>Bizning o'qituvchilar</h2>
+
+        <div class="teachers">
+
+            <div class="card">
+                <img src="https://i.pravatar.cc/200?img=12" alt="O'qituvchi">
+                <h3>Ali Valiyev</h3>
+                <p>Web dasturlash</p>
+            </div>
+
+            <div class="card">
+                <img src="https://i.pravatar.cc/200?img=47" alt="O'qituvchi">
+                <h3>Madina Karimova</h3>
+                <p>Ingliz tili</p>
+            </div>
+
+            <div class="card">
+                <img src="https://i.pravatar.cc/200?img=11" alt="O'qituvchi">
+                <h3>Jasur Ahmedov</h3>
+                <p>Kompyuter savodxonligi</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- REGISTRATION -->
+    <section id="register">
+        <h2>Ro'yxatdan o'tish</h2>
+
+        <form>
+            <label>Ismingiz:</label>
+            <input type="text" placeholder="Ismingizni kiriting" required>
+
+            <label>Telefon:</label>
+            <input type="tel" placeholder="+998 90 123 45 67" required>
+
+            <label>Email:</label>
+            <input type="email" placeholder="example@gmail.com" required>
+
+            <label>Kursni tanlang:</label>
+            <select required>
+                <option value="">Kursni tanlang</option>
+                <option>Web dasturlash</option>
+                <option>Kompyuter savodxonligi</option>
+                <option>Ingliz tili</option>
+            </select>
+
+            <label class="check">
+                <input type="checkbox" required>
+                Shartlarga roziman
+            </label>
+
+            <button type="submit">Ro'yxatdan o'tish</button>
+        </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 EDU CENTER. Barcha huquqlar himoyalangan.</p>
+    </footer>
+
+</body>
+</html>
+

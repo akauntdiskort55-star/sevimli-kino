@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mening maktabim</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5fb;
+    color: #1e293b;
+}
+
+nav {
+    background: #123c69;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.menu {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.menu button {
+    background: none;
+    color: white;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.menu button:hover {
+    color: #60d5ff;
+}
+
+header {
+    background: linear-gradient(135deg, #123c69, #2563eb);
+    color: white;
+    text-align: center;
+    padding: 90px 20px;
+}
+
+header h1 {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+header p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    background: white;
+    color: #123c69;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 5px;
+}
+
+.btn:hover {
+    background: #60d5ff;
+}
+
+section {
+    padding: 50px 7%;
+}
+
+h2 {
+    text-align: center;
+    color: #123c69;
+    margin-bottom: 30px;
+}
+
+.cards {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.card {
+    flex: 1;
+    min-width: 200px;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px #00000012;
+}
+
+.card h3 {
+    color: #2563eb;
+    margin-bottom: 15px;
+}
+
+.teachers {
+    background: white;
+    max-width: 600px;
+    margin: auto;
+    padding: 25px 45px;
+    border-radius: 12px;
+    line-height: 2.5;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    min-width: 650px;
+}
+
+th, td {
+    border: 1px solid #cbd5e1;
+    padding: 15px;
+    text-align: center;
+}
+
+thead {
+    background: #123c69;
+    color: white;
+}
+
+tbody tr:nth-child(even) {
+    background: #dbeafe;
+}
+
+.table-box {
+    overflow-x: auto;
+}
+
+form {
+    width: 450px;
+    max-width: 100%;
+    margin: auto;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #00000015;
+}
+
+form label {
+    display: block;
+    margin: 15px 0 8px;
+    font-weight: bold;
+}
+
+form input, form select, form textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+form input:focus, form select:focus,
+form textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+form button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 20px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+form button:hover {
+    background: #123c69;
+}
+
+.center {
+    text-align: center;
+    margin-top: 30px;
+}
+
+footer {
+    background: #123c69;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+@media(max-width: 700px) {
+    nav {
+        flex-direction: column;
+    }
+
+    .menu {
+        justify-content: center;
+    }
+
+    header h1 {
+        font-size: 29px;
+    }
+
+    .cards {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <h2 style="color:white; margin:0;">🎓 MY SCHOOL</h2>
+
+    <div class="menu">
+        <button onclick="showPage('home')">Bosh sahifa</button>
+        <button onclick="showPage('schedule')">Dars jadvali</button>
+        <button onclick="showPage('question')">Savol berish</button>
+    </div>
+</nav>
+
+<!-- BOSH SAHIFA -->
+<div id="home" class="page active">
+
+<header>
+    <h1>Mening maktabimga xush kelibsiz!</h1>
+    <p>Bilim — kelajak kaliti!</p>
+
+    <button class="btn" onclick="showPage('schedule')">
+        Dars jadvalini ko'rish →
+    </button>
+
+    <button class="btn" onclick="showPage('question')">
+        Savol berish
+    </button>
+</header>
+
+<section>
+    <h2>Maktabimiz haqida</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>📚 Sifatli ta'lim</h3>
+            <p>Bizda o'quvchilar chuqur bilim oladilar.</p>
+        </div>
+
+        <div class="card">
+            <h3>👨‍🏫 Tajribali ustozlar</h3>
+            <p>Malakali o'qituvchilar dars beradilar.</p>
+        </div>
+
+        <div class="card">
+            <h3>💻 Zamonaviy texnologiya</h3>
+            <p>Maktabimizda zamonaviy kompyuterlar mavjud.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2>Bizning o'qituvchilar</h2>
+
+    <ul class="teachers">
+        <li>👨‍🏫 Aliyev Anvar — Matematika</li>
+        <li>👩‍🏫 Karimova Madina — Ingliz tili</li>
+        <li>👨‍🏫 Ahmedov Jasur — Informatika</li>
+        <li>👩‍🏫 Valiyeva Dilnoza — Ona tili</li>
+    </ul>
+</section>
+
+</div>
+
+<!-- DARS JADVALI -->
+<div id="schedule" class="page">
+
+<section>
+    <h2>📅 Haftalik dars jadvali</h2>
+
+    <div class="table-box">
+    <table>
+        <thead>
+            <tr>
+                <th colspan="6">HAFTALIK DARS JADVALI</th>
+            </tr>
+            <tr>
+                <th>Vaqt</th>
+                <th>Dushanba</th>
+                <th>Seshanba</th>
+                <th>Chorshanba</th>
+                <th>Payshanba</th>
+                <th>Juma</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>1-dars</td>
+                <td>Matematika</td>
+                <td>Ingliz tili</td>
+                <td>Tarix</td>
+                <td>Fizika</td>
+                <td>Informatika</td>
+            </tr>
+
+            <tr>
+                <td>2-dars</td>
+                <td>Ona tili</td>
+                <td>Matematika</td>
+                <td>Ingliz tili</td>
+                <td>Kimyo</td>
+                <td>Tarix</td>
+            </tr>
+
+            <tr>
+                <td>3-dars</td>
+                <td>Fizika</td>
+                <td>Biologiya</td>
+                <td>Matematika</td>
+                <td>Ona tili</td>
+                <td>Ingliz tili</td>
+            </tr>
+
+            <tr>
+                <td>4-dars</td>
+                <td>Informatika</td>
+                <td>Tarix</td>
+                <td>Jismoniy tarbiya</td>
+                <td>Geografiya</td>
+                <td>Matematika</td>
+            </tr>
+
+            <tr>
+                <td>5-dars</td>
+                <td>Biologiya</td>
+                <td>Fizika</td>
+                <td>Ona tili</td>
+                <td>Ingliz tili</td>
+                <td>Jismoniy tarbiya</td>
+            </tr>
+        </tbody>
+    </table>
+    </div>
+
+    <div class="center">
+        <button class="btn" onclick="showPage('home')">
+            ← Bosh sahifa
+        </button>
+    </div>
+</section>
+
+</div>
+
+<!-- SAVOL BERISH -->
+<div id="question" class="page">
+
+<section>
+    <h2>✉️ Maktabga savol yuborish</h2>
+
+    <form onsubmit="sendQuestion(event)">
+
+        <label>Ismingiz:</label>
+        <input type="text" placeholder="Ismingizni kiriting" required>
+
+        <label>Email:</label>
+        <input type="email" placeholder="example@gmail.com" required>
+
+        <label>Sinfingiz:</label>
+        <select required>
+            <option value="">Sinfni tanlang</option>
+            <option>5-sinf</option>
+            <option>6-sinf</option>
+            <option>7-sinf</option>
+            <option>8-sinf</option>
+            <option>9-sinf</option>
+            <option>10-sinf</option>
+            <option>11-sinf</option>
+        </select>
+
+        <label>Savolingiz:</label>
+        <textarea rows="6" placeholder="Savolingizni yozing..." required></textarea>
+
+        <button type="submit">Savolni yuborish →</button>
+
+    </form>
+
+    <div class="center">
+        <button class="btn" onclick="showPage('home')">
+            ← Bosh sahifa
+        </button>
+    </div>
+</section>
+
+</div>
+
+<footer>
+    <p>© 2026 MY SCHOOL | Barcha huquqlar himoyalangan</p>
+</footer>
+
+<script>
+function showPage(pageId) {
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+
+    document.getElementById(pageId).classList.add('active');
+
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+}
+
+function sendQuestion(event) {
+    event.preventDefault();
+
+    alert("Savolingiz qabul qilindi! Rahmat.");
+
+    event.target.reset();
+}
+</script>
+
+</body>
+</html>
+ 
+
+
+
+
+
+
